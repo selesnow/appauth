@@ -31,7 +31,8 @@ database).}
 the password was set by an administrator).}
 
 \item{email}{Address for password recovery or \code{NULL} (the address can be set
-later with \code{\link[=aa_set_email]{aa_set_email()}}). The format and uniqueness are checked.}
+later with \code{\link[=aa_set_email]{aa_set_email()}}). The format and uniqueness are checked. It is
+required when \code{settings$email_required} is \code{TRUE}.}
 }
 \value{
 \code{TRUE} (invisibly).

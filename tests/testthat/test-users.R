@@ -239,6 +239,39 @@ test_that("aa_validate_new_user returns the problem text and creates nothing", {
   expect_identical(count_users(con), 1L)
 })
 
+test_that("email_required blocks only new users without an email", {
+  con <- users_db()
+  settings <- aa_settings(email_required = TRUE)
+
+  expect_identical(
+    aa_validate_new_user(con, "other", "other-password", "user", settings),
+    "Email is required for new users"
+  )
+  expect_error(
+    aa_create_user(
+      con,
+      "worker",
+      "worker-password",
+      "user",
+      settings = settings
+    ),
+    "Email is required for new users",
+    class = "appauth_error_user"
+  )
+  expect_identical(count_users(con), 0L)
+
+  expect_true(aa_create_user(
+    con,
+    "worker",
+    "worker-password",
+    "user",
+    settings = settings,
+    email = "  Worker@Example.com  "
+  ))
+  expect_identical(aa_get_email(con, "worker"), "worker@example.com")
+  expect_identical(count_users(con), 1L)
+})
+
 # ---- first administrator --------------------------------------------------------
 
 test_that("the first administrator is created with the administrator role only on an empty table", {

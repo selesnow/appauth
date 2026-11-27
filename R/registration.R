@@ -115,8 +115,8 @@ aa_registration_row <- function(conn, token) {
 #'
 #' @returns A list (invisibly): `sent`, `reason` and `login`. Reasons: `created`,
 #'   `sent`, `disabled`, `user_exists`, `email_exists`, `email_invalid`,
-#'   `registration_domain`, `registration_throttled`, `send_failed` or a login or
-#'   password validation reason.
+#'   `email_required`, `registration_domain`, `registration_throttled`,
+#'   `send_failed` or a login or password validation reason.
 #' @export
 #'
 #' @examples
@@ -161,7 +161,8 @@ aa_register_user <- function(
     login,
     password,
     settings$registration_role,
-    settings
+    settings,
+    email = email
   )
   if (!is.null(problem)) {
     return(result(problem$reason, if (aa_is_string(login)) login else NA_character_))
@@ -358,6 +359,7 @@ aa_confirm_registration <- function(conn, token, settings = aa_settings()) {
       NULL,
       row$role,
       settings,
+      email = row$email,
       check_password = FALSE
     )
     if (!is.null(problem)) {

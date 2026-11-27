@@ -180,6 +180,7 @@ aa_users_exist <- function(conn) {
 # Find a problem in a new user's data
 #
 # @inheritParams aa_create_user
+# @param email Address for password recovery.
 # @param check_password Whether to check the password.
 #
 # @returns `NULL` or a list with `reason` and `args`.
@@ -190,6 +191,7 @@ aa_new_user_problem <- function(
   password,
   role,
   settings,
+  email = NULL,
   check_password = TRUE
 ) {
   problem <- aa_login_problem(login, settings)
@@ -204,6 +206,10 @@ aa_new_user_problem <- function(
 
   if (!(aa_is_string(role) && role %in% settings$roles)) {
     return(list(reason = "invalid_role", args = list()))
+  }
+
+  if (isTRUE(settings$email_required) && !nzchar(aa_normalize_email(email))) {
+    return(list(reason = "email_required", args = list()))
   }
 
   existing <- aa_query(conn, "SELECT login FROM users")$login
@@ -222,7 +228,7 @@ aa_new_user_problem <- function(
 
 #' Validate a new user's data
 #'
-#' Checks the login, password, role and login uniqueness without creating
+#' Checks the login, password, role, email and login uniqueness without creating
 #' anything. Suitable for showing an error in a form before the user is created.
 #'
 #' A login is considered taken if it matches an existing one exactly or
@@ -249,13 +255,14 @@ aa_validate_new_user <- function(
   login,
   password,
   role,
-  settings = aa_settings()
+  settings = aa_settings(),
+  email = NULL
 ) {
   aa_check_conn(conn)
 
   aa_problem_text(
     settings,
-    aa_new_user_problem(conn, login, password, role, settings)
+    aa_new_user_problem(conn, login, password, role, settings, email = email)
   )
 }
 
@@ -275,7 +282,8 @@ aa_validate_new_user <- function(
 #' @param must_change Require a password change at the first login (sensible if
 #'   the password was set by an administrator).
 #' @param email Address for password recovery or `NULL` (the address can be set
-#'   later with [aa_set_email()]). The format and uniqueness are checked.
+#'   later with [aa_set_email()]). The format and uniqueness are checked. It is
+#'   required when `settings$email_required` is `TRUE`.
 #'
 #' @returns `TRUE` (invisibly).
 #' @export
@@ -307,7 +315,14 @@ aa_create_user <- function(
   call <- sys.call()
 
   aa_write_section(conn, function() {
-    problem <- aa_new_user_problem(conn, login, password, role, settings)
+    problem <- aa_new_user_problem(
+      conn,
+      login,
+      password,
+      role,
+      settings,
+      email = email
+    )
     if (!is.null(problem)) {
       aa_abort_problem(settings, problem, call = call)
     }

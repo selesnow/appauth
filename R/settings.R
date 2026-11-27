@@ -128,6 +128,9 @@
 #'   rejects such attempts on the server; possible only together with
 #'   `google_enabled = TRUE`, otherwise there would be no way to sign in.
 #'   Creating the first administrator on an empty database is still available.
+#' @param email_required Require an email address when an administrator creates
+#'   a user with [aa_create_user()] or the `aa_users_server()` module. Default
+#'   `FALSE`. Existing users without an email are not affected.
 #' @param registration_enabled Allow visitors to create their own accounts from
 #'   the sign-in form. Default `FALSE`. The link appears only when the database
 #'   already has users: on an empty database the first administrator is created
@@ -243,6 +246,7 @@ aa_settings <- function(
   google_redirect_uri = NULL,
   google_domains = NULL,
   password_login = TRUE,
+  email_required = FALSE,
   registration_enabled = FALSE,
   registration_verify_email = TRUE,
   registration_role = "viewer",
@@ -270,6 +274,7 @@ aa_settings <- function(
   aa_check_flag(totp_enabled, "totp_enabled")
   aa_check_flag(google_enabled, "google_enabled")
   aa_check_flag(password_login, "password_login")
+  aa_check_flag(email_required, "email_required")
   aa_check_flag(registration_enabled, "registration_enabled")
   aa_check_flag(registration_verify_email, "registration_verify_email")
   aa_check_flag(google_signup, "google_signup")
@@ -648,6 +653,7 @@ aa_settings <- function(
       google_redirect_uri = google_redirect_uri,
       google_domains = google_domains,
       password_login = password_login,
+      email_required = email_required,
       registration_enabled = registration_enabled,
       registration_verify_email = registration_verify_email,
       registration_role = registration_role,

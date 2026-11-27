@@ -31,6 +31,7 @@ aa_texts_en <- list(
   login_empty = "Login cannot be empty",
   login_whitespace = "Login must not start or end with a space",
   login_too_long = "Login must be at most %d characters long",
+  email_required = "Email is required for new users",
   # user statuses in the table
   status_blocked = "Blocked by an administrator",
   status_locked = "Sign-in is locked after failed attempts (%d min. left)",

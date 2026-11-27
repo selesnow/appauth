@@ -21,8 +21,8 @@ aa_register_user(conn, login, password, email, settings = aa_settings())
 \value{
 A list (invisibly): \code{sent}, \code{reason} and \code{login}. Reasons: \code{created},
 \code{sent}, \code{disabled}, \code{user_exists}, \code{email_exists}, \code{email_invalid},
-\code{registration_domain}, \code{registration_throttled}, \code{send_failed} or a login or
-password validation reason.
+\code{email_required}, \code{registration_domain}, \code{registration_throttled},
+\code{send_failed} or a login or password validation reason.
 }
 \description{
 Checks the login, password, email and the domain and rate limits from the

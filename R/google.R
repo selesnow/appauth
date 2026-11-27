@@ -448,6 +448,7 @@ aa_google_signup_user <- function(conn, email, settings) {
           NULL,
           settings$registration_role,
           settings,
+          email = email,
           check_password = FALSE
         )
 

@@ -1,3 +1,16 @@
+# 2026-11-27 | OPENCODE (Alsey)
+Implemented mandatory email for new users in `0.13.1`: `aa_settings()` gained
+`email_required` (default `FALSE`), so applications using Google SSO can require
+an address when an administrator creates a user. `aa_create_user()`,
+`aa_validate_new_user()`, self-registration, Google sign-up and the
+`aa_users_server()` module now honour the setting; existing users without email
+are untouched. Added the `email_required` text in English and Russian, tests and
+documentation. No database migration is needed.
+
+# appauth 0.13.1
+
+Patch release: opt-in `email_required` setting for newly created users.
+
 # 2026-11-24 | OPENCODE (Alsey)
 Implemented mandatory two-factor enrolment in `0.13.0`: `aa_settings()` gained
 `totp_required_roles`, so selected roles must set up TOTP before entering the

@@ -213,6 +213,16 @@ test_that("print shows the key settings", {
   )
 })
 
+test_that("email_required is a validated flag available from lists", {
+  expect_false(aa_settings()$email_required)
+  expect_true(aa_settings(email_required = TRUE)$email_required)
+  expect_true(aa_settings_from_list(list(email_required = TRUE))$email_required)
+  expect_error(
+    aa_settings(email_required = "yes"),
+    class = "appauth_error_settings"
+  )
+})
+
 test_that("registration settings are validated", {
   expect_error(
     aa_settings(registration_enabled = "yes"),

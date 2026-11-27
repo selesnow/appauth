@@ -1,6 +1,6 @@
 # appauth reference: Users
 
-Package version: 0.13.0. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.1. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_get_user()`, `aa_list_users()`, `aa_users_exist()`, `aa_users_overview()`, `aa_create_user()`, `aa_create_first_admin()`, `aa_validate_new_user()`, `aa_authenticate()`, `aa_set_password()`, `aa_change_own_password()`, `aa_set_role()`, `aa_set_blocked()`, `aa_delete_user()`, `aa_check_can_block()`, `aa_check_can_delete()`, `aa_check_can_change_role()`
@@ -216,7 +216,8 @@ must_change: Require a password change at the first login (sensible if the passw
           set by an administrator).
 
    email: Address for password recovery or 'NULL' (the address can be set later with
-          'aa_set_email()'). The format and uniqueness are checked.
+          'aa_set_email()'). The format and uniqueness are checked. It is required when
+          'settings$email_required' is 'TRUE'.
 
 Value:
 
@@ -291,12 +292,19 @@ Validate a new user's data
 
 Description:
 
-     Checks the login, password, role and login uniqueness without creating anything.
-     Suitable for showing an error in a form before the user is created.
+     Checks the login, password, role, email and login uniqueness without creating
+     anything. Suitable for showing an error in a form before the user is created.
 
 Usage:
 
-     aa_validate_new_user(conn, login, password, role, settings = aa_settings())
+     aa_validate_new_user(
+       conn,
+       login,
+       password,
+       role,
+       settings = aa_settings(),
+       email = NULL
+     )
 
 Arguments:
 
@@ -309,6 +317,10 @@ password: The password in plain text (only the hash goes to the database).
     role: A role from the 'roles' list of the settings.
 
 settings: Settings, the result of 'aa_settings()'.
+
+   email: Address for password recovery or 'NULL' (the address can be set later with
+          'aa_set_email()'). The format and uniqueness are checked. It is required when
+          'settings$email_required' is 'TRUE'.
 
 Details:
 

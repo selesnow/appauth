@@ -4,7 +4,14 @@
 \alias{aa_validate_new_user}
 \title{Validate a new user's data}
 \usage{
-aa_validate_new_user(conn, login, password, role, settings = aa_settings())
+aa_validate_new_user(
+  conn,
+  login,
+  password,
+  role,
+  settings = aa_settings(),
+  email = NULL
+)
 }
 \arguments{
 \item{conn}{A connection to the SQLite database
@@ -18,13 +25,17 @@ database).}
 \item{role}{A role from the \code{roles} list of the settings.}
 
 \item{settings}{Settings, the result of \code{\link[=aa_settings]{aa_settings()}}.}
+
+\item{email}{Address for password recovery or \code{NULL} (the address can be set
+later with \code{\link[=aa_set_email]{aa_set_email()}}). The format and uniqueness are checked. It is
+required when \code{settings$email_required} is \code{TRUE}.}
 }
 \value{
 \code{NULL} if the data is fine, otherwise the problem text (in the
 settings language).
 }
 \description{
-Checks the login, password, role and login uniqueness without creating
+Checks the login, password, role, email and login uniqueness without creating
 anything. Suitable for showing an error in a form before the user is created.
 }
 \details{

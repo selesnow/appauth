@@ -700,7 +700,10 @@ aa_users_server <- function(
         ),
         shiny::textInput(
           ns("new_user_email"),
-          aa_text(settings, "email_label"),
+          paste0(
+            aa_text(settings, "email_label"),
+            if (isTRUE(settings$email_required)) " *"
+          ),
           placeholder = aa_text(settings, "email_not_set")
         ),
         shiny::checkboxInput(
