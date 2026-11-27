@@ -1,4 +1,16 @@
 # 2026-11-27 | OPENCODE (Alsey)
+Documented `email_required` in the vignettes (`getting-started`, `extension-points`,
+`integrating-existing-app` and `self-registration`) and refreshed the bundled AI
+skills for `0.13.2`. Explains that only newly created users are affected and
+migrated users without email keep signing in by password. No runtime code or
+schema changes.
+
+# appauth 0.13.2
+
+Documentation-only patch: completes the `email_required` documentation in the
+vignettes and bundled AI skills. No API or schema changes.
+
+# 2026-11-27 | OPENCODE (Alsey)
 Implemented mandatory email for new users in `0.13.1`: `aa_settings()` gained
 `email_required` (default `FALSE`), so applications using Google SSO can require
 an address when an administrator creates a user. `aa_create_user()`,

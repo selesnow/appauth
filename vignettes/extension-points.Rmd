@@ -262,7 +262,7 @@ settings <- aa_settings(
 
 Nothing else needs to be attached: `aa_auth_server()` shows the "Forgot your password?" link itself, reads the `reset` parameter from the address, shows the new password form, and reports the events `password_reset_requested`, `password_reset_done`, and `password_reset_failed`.
 
-* **User addresses** are set by the administrator in the user card (the "Email for password recovery" block) or when adding a user; programmatically this is `aa_set_email()` and the `email` argument of `aa_create_user()`. Without an address no email is sent, and the user is left with a password reset by the administrator.
+* **User addresses** are set by the administrator in the user card (the "Email for password recovery" block) or when adding a user; programmatically this is `aa_set_email()` and the `email` argument of `aa_create_user()`. With `email_required = TRUE` the address is mandatory when a new user is created; existing users without an address are untouched. Without an address no email is sent, and the user is left with a password reset by the administrator.
 * **The response to the user is always the same**: whether the user was found, whether they have an address, and whether the limit was exceeded is visible only in the `password_reset_requested` event (`value` holds the reason: `sent`, `no_user`, `no_email`, `blocked`, `throttled`, `send_failed`).
 * **`reset_base_url`** must point to the application the way users open it, including the nginx prefix and over HTTPS. `/?reset=<token>` is appended to it.
 * **The `send_reset` function** runs in the user's session, so a slow send delays the response. If an error is thrown, the user will not see it, but the reason (`send_failed`) goes to the event and the application log.
@@ -315,11 +315,12 @@ settings <- aa_settings(
   google_client_secret = Sys.getenv("GOOGLE_OAUTH_CLIENT_SECRET"),   # keep the secret outside the repository
   google_redirect_uri  = "https://apps.example.com/",
   google_domains       = c("example.com", "example.net"),            # allowed organization domains
-  password_login       = TRUE                                        # FALSE: Google only (requires google_enabled)
+  password_login       = TRUE,                                       # FALSE: Google only (requires google_enabled)
+  email_required       = TRUE                                        # require email when an administrator creates a user
 )
 ```
 
-After that the application changes nothing: `aa_auth_ui()` and `aa_auth_server()` show the button and handle the return from Google themselves.
+After that the application changes nothing: `aa_auth_ui()` and `aa_auth_server()` show the button and handle the return from Google themselves. With `email_required = TRUE`, the administrator must enter an address when creating a user through `aa_users_server()` or `aa_create_user()`; users migrated from an older application keep their empty addresses and continue to sign in by password.
 
 If the user has `must_change` set, the Google sign-in does not create a session: the application shows the password change form and asks only for a new password. The old password is not requested because the user confirmed ownership of the Google account; after the change the user is signed in as usual.
 
@@ -409,6 +410,7 @@ The title and logo of the sign-in form: `aa_auth_server("auth", conn, title = "M
 | `attempts_retention_hours`, `token_retention_days` | 24, 30 | how long to keep attempts and expired tokens |
 | `roles`, `admin_role` | `admin`, `user`, `viewer` / `admin` | roles |
 | `must_change_default` | `TRUE` | the default administrator password is temporary |
+| `email_required` | `FALSE` | require email when an administrator creates a new user; existing users are untouched |
 | `reset_enabled` | `FALSE` | password recovery by email (requires `send_reset` and `reset_base_url`) |
 | `reset_ttl_minutes` | 60 | lifetime of the link from the email |
 | `reset_max_per_hour`, `reset_max_per_minute` | 3, 10 | email limit per user per hour and overall per minute |

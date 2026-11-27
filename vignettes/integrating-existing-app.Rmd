@@ -163,7 +163,7 @@ This applies to apps where files from `R/` are attached with an explicit `source
 
 ## Step 4 (optional). Password reset by email
 
-If users have working addresses, enable password reset: hand-written authentication usually lacks it, while with `appauth` it is added by settings. The administrator enters addresses in the user card; for existing users the `email` column is empty after the migration. The sending function recipe, settings and limitations are described in the `extension-points` vignette (section "Password reset by email"), and behind nginx check `reset_base_url` (the `deployment` vignette).
+If users have working addresses, enable password reset: hand-written authentication usually lacks it, while with `appauth` it is added by settings. The administrator enters addresses in the user card; for existing users the `email` column is empty after the migration. If you enable `email_required = TRUE`, it applies only to newly created users: migrated users keep their empty addresses and continue to sign in by password. The sending function recipe, settings and limitations are described in the `extension-points` vignette (section "Password reset by email"), and behind nginx check `reset_base_url` (the `deployment` vignette).
 
 ## Step 5 (optional). Two-factor authentication
 

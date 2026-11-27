@@ -1,6 +1,6 @@
 # appauth reference: Self-registration
 
-Package version: 0.13.1. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_register_user()`, `aa_registration_token_login()`, `aa_confirm_registration()`
@@ -49,8 +49,9 @@ Details:
 Value:
 
      A list (invisibly): 'sent', 'reason' and 'login'. Reasons: 'created', 'sent',
-     'disabled', 'user_exists', 'email_exists', 'email_invalid', 'registration_domain',
-     'registration_throttled', 'send_failed' or a login or password validation reason.
+     'disabled', 'user_exists', 'email_exists', 'email_invalid', 'email_required',
+     'registration_domain', 'registration_throttled', 'send_failed' or a login or
+     password validation reason.
 
 Examples:
 

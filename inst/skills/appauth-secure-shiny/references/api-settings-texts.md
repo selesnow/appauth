@@ -1,6 +1,6 @@
 # appauth reference: Settings and texts
 
-Package version: 0.13.1. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_settings()`, `aa_settings_from_list()`, `aa_texts()`, `aa_text()`, `aa_text_keys()`
@@ -66,6 +66,7 @@ Usage:
        google_redirect_uri = NULL,
        google_domains = NULL,
        password_login = TRUE,
+       email_required = FALSE,
        registration_enabled = FALSE,
        registration_verify_email = TRUE,
        registration_role = "viewer",
@@ -216,6 +217,10 @@ password_login: Allow sign-in with a login and password. Default 'TRUE'. 'FALSE'
           server; possible only together with 'google_enabled = TRUE', otherwise there
           would be no way to sign in. Creating the first administrator on an empty
           database is still available.
+
+email_required: Require an email address when an administrator creates a user with
+          'aa_create_user()' or the 'aa_users_server()' module. Default 'FALSE'. Existing
+          users without an email are not affected.
 
 registration_enabled: Allow visitors to create their own accounts from the sign-in form.
           Default 'FALSE'. The link appears only when the database already has users: on
