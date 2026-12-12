@@ -1,3 +1,18 @@
+# 2026-12-12 | OPENCODE (Alsey)
+Made all manual page examples executable, as requested by the CRAN reviewer
+(the note pointed at `man/aa_find_session_user.Rd`). The examples of
+`aa_issue_token()`, `aa_find_session_user()`, `aa_revoke_token()`,
+`aa_user_session_valid()`, `aa_require()` and `aa_install_skills()` now run on
+an in-memory SQLite database or in a temporary directory, and the Shiny module
+examples are complete applications wrapped in `if (interactive())` instead of
+`\dontrun{}`. No `\dontrun{}` blocks are left in the package. No runtime code,
+API or schema changes.
+
+# appauth 0.13.3
+
+Documentation patch: every manual page example is now executable (CRAN
+reviewer request). No API or schema changes.
+
 # 2026-11-27 | OPENCODE (Alsey)
 Documented `email_required` in the vignettes (`getting-started`, `extension-points`,
 `integrating-existing-app` and `self-registration`) and refreshed the bundled AI

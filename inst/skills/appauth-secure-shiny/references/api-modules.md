@@ -1,6 +1,6 @@
 # appauth reference: UI modules and app helpers
 
-Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.3. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_app_head()`, `aa_auth_ui()`, `aa_auth_server()`, `aa_users_ui()`, `aa_users_server()`, `aa_password_ui()`, `aa_password_server()`, `aa_totp_ui()`, `aa_totp_server()`, `aa_session_guard()`, `aa_register_module()`
@@ -222,17 +222,26 @@ See Also:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     server <- function(input, output, session) {
-       conn <- DBI::dbConnect(RSQLite::SQLite(), "app.db")
-       aa_init_db(conn)
-       session$onSessionEnded(function() DBI::dbDisconnect(conn))
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
 
-       auth <- aa_auth_server("auth", conn, on_event = log_event)
-       output$app <- shiny::renderUI(if (auth$logged_in()) main_ui())
+       server <- function(input, output, session) {
+         conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+         auth <- aa_auth_server("auth", conn)
+
+         output$app <- renderUI({
+           if (!auth$logged_in()) {
+             h4("Sign in with the form above")
+           } else {
+             h4("Signed in as ", auth$user()$login)
+           }
+         })
+       }
+
+       shinyApp(ui, server)
      }
-     ## End(Not run)
 ```
 
 ## aa_users_ui
@@ -341,14 +350,26 @@ See Also:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     auth <- aa_auth_server("auth", conn)
-     shiny::observe({
-       if (auth$logged_in()) aa_users_server("users", conn, auth, on_event =
-       log_event)
-     })
-     ## End(Not run)
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+
+       server <- function(input, output, session) {
+         auth <- aa_auth_server("auth", conn)
+         aa_users_server("users", conn, auth)
+
+         output$panel <- renderUI({
+           if (auth$logged_in()) aa_users_ui("users")
+         })
+       }
+
+       shinyApp(ui, server)
+     }
 ```
 
 ## aa_password_ui
@@ -422,11 +443,26 @@ See Also:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     auth <- aa_auth_server("auth", conn)
-     aa_password_server("password", conn, auth, on_event = log_event)
-     ## End(Not run)
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+
+       server <- function(input, output, session) {
+         auth <- aa_auth_server("auth", conn)
+         aa_password_server("password", conn, auth)
+
+         output$panel <- renderUI({
+           if (auth$logged_in()) aa_password_ui("password")
+         })
+       }
+
+       shinyApp(ui, server)
+     }
 ```
 
 ## aa_totp_ui
@@ -511,14 +547,30 @@ See Also:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     auth <- aa_auth_server("auth", conn, settings)
-     shiny::observe({
-       if (auth$logged_in()) aa_totp_server("totp", conn, auth, settings, on_event
-       = log_event)
-     })
-     ## End(Not run)
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+       settings <- aa_settings(
+         totp_enabled = TRUE,
+         totp_key = "a-long-random-key-for-the-example"
+       )
+
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+
+       server <- function(input, output, session) {
+         auth <- aa_auth_server("auth", conn, settings)
+         aa_totp_server("totp", conn, auth, settings)
+
+         output$panel <- renderUI({
+           if (auth$logged_in()) aa_totp_ui("totp")
+         })
+       }
+
+       shinyApp(ui, server)
+     }
 ```
 
 ## aa_session_guard
@@ -572,11 +624,22 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     auth <- aa_auth_server("auth", conn)
-     aa_session_guard(auth, conn)
-     ## End(Not run)
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
+
+       server <- function(input, output, session) {
+         conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+         auth <- aa_auth_server("auth", conn)
+         # blocking, deletion or a role change end the open session
+         aa_session_guard(auth, conn)
+
+         output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+       }
+
+       shinyApp(ui, server)
+     }
 ```
 
 ## aa_register_module
@@ -618,11 +681,23 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     provider <- aa_permissions_from_matrix(conf$access_management)
-     aa_register_module(auth, "Tasks", provider, function()
-     mod_tasks_server("tasks"))
-     ## End(Not run)
+       provider <- aa_permissions_from_matrix(list(Tasks = "admin"))
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("tasks"))
+
+       server <- function(input, output, session) {
+         conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+         auth <- aa_auth_server("auth", conn)
+
+         # administrators, and only they, get the module
+         aa_register_module(auth, "Tasks", provider, function() {
+           output$tasks <- renderUI(h4("Tasks module"))
+         })
+       }
+
+       shinyApp(ui, server)
+     }
 ```
 

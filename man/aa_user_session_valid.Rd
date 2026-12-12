@@ -39,9 +39,16 @@ If the database cannot be read, the session is considered valid
 users; access is not widened, because no password is checked.
 }
 \examples{
-\dontrun{
-check <- aa_user_session_valid(conn, auth$user()$login, auth$user()$role,
-auth$token())
-if (!check$valid) auth$logout(reason = check$reason)
+if (requireNamespace("RSQLite", quietly = TRUE)) {
+  conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  aa_init_db(conn)
+  aa_create_first_admin(conn, "boss", "boss-password")
+  token <- aa_issue_token(conn, "boss")
+
+  aa_user_session_valid(conn, "boss", "admin", token)
+  # after a password change the open session is closed
+  aa_set_password(conn, "boss", "new-boss-password")
+  aa_user_session_valid(conn, "boss", "admin", token)
+  DBI::dbDisconnect(conn)
 }
 }

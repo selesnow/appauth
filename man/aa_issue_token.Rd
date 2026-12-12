@@ -27,19 +27,15 @@ No token is issued (\code{NULL} is returned) if autologin is disabled in the
 settings, the user does not exist or the user is blocked.
 }
 \examples{
-\dontrun{
-token <- aa_issue_token(conn, "ivan")
-if (!is.null(token)) {
-  aa_cookie_ticket(
-    conn,
-    settings,
-    list(
-      action = "set",
-      name = "appauth_token",
-      value = token,
-      max_age = settings$session_days * 86400
-    )
-  )
-}
+if (requireNamespace("RSQLite", quietly = TRUE)) {
+  conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  aa_init_db(conn)
+  aa_create_first_admin(conn, "boss", "boss-password")
+
+  # the token goes to the browser in a cookie, only its hash is stored
+  token <- aa_issue_token(conn, "boss")
+  token
+  aa_active_autologins(conn, "boss")
+  DBI::dbDisconnect(conn)
 }
 }

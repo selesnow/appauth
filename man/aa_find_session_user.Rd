@@ -21,10 +21,16 @@ the password (after a password change the user must log in again). The role
 is taken from the database at the time of the check.
 }
 \examples{
-\dontrun{
-user <- aa_find_session_user(conn, input$auth_cookie)
-if (!is.null(user)) {
-  # the user logs in without a password
-}
+if (requireNamespace("RSQLite", quietly = TRUE)) {
+  conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  aa_init_db(conn)
+  aa_create_first_admin(conn, "boss", "boss-password")
+  token <- aa_issue_token(conn, "boss")
+
+  # an unknown token gives NULL
+  aa_find_session_user(conn, "unknown-token")
+  # a valid token gives the user
+  aa_find_session_user(conn, token)
+  DBI::dbDisconnect(conn)
 }
 }

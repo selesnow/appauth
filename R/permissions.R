@@ -146,12 +146,9 @@ aa_can <- function(user, permission, provider) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' observeEvent(input$run_task, {
-#'   aa_require(auth, "Run", provider, on_event = log_event)
-#'   # ... the action ...
-#' })
-#' }
+#' provider <- aa_permissions_from_matrix(list(Run = "admin"))
+#' auth <- list(user = function() list(login = "boss", role = "admin"))
+#' aa_require(auth, "Run", provider)
 aa_require <- function(
   auth,
   permission,

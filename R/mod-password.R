@@ -40,9 +40,25 @@ aa_password_ui <- function(id) {
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' auth <- aa_auth_server("auth", conn)
-#' aa_password_server("password", conn, auth, on_event = log_event)
+#' if (interactive()) {
+#'   library(shiny)
+#'
+#'   conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+#'   aa_init_db(conn)
+#'   aa_create_first_admin(conn, "boss", "boss-password")
+#'
+#'   ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+#'
+#'   server <- function(input, output, session) {
+#'     auth <- aa_auth_server("auth", conn)
+#'     aa_password_server("password", conn, auth)
+#'
+#'     output$panel <- renderUI({
+#'       if (auth$logged_in()) aa_password_ui("password")
+#'     })
+#'   }
+#'
+#'   shinyApp(ui, server)
 #' }
 aa_password_server <- function(
   id,

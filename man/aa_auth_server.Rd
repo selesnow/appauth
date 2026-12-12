@@ -158,15 +158,25 @@ connection belongs to the app: close it when the session ends.
 }
 
 \examples{
-\dontrun{
-server <- function(input, output, session) {
-  conn <- DBI::dbConnect(RSQLite::SQLite(), "app.db")
-  aa_init_db(conn)
-  session$onSessionEnded(function() DBI::dbDisconnect(conn))
+if (interactive()) {
+  library(shiny)
 
-  auth <- aa_auth_server("auth", conn, on_event = log_event)
-  output$app <- shiny::renderUI(if (auth$logged_in()) main_ui())
-}
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
+
+  server <- function(input, output, session) {
+    conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+    auth <- aa_auth_server("auth", conn)
+
+    output$app <- renderUI({
+      if (!auth$logged_in()) {
+        h4("Sign in with the form above")
+      } else {
+        h4("Signed in as ", auth$user()$login)
+      }
+    })
+  }
+
+  shinyApp(ui, server)
 }
 }
 \seealso{

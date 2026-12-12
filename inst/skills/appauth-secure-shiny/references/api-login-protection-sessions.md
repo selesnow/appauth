@@ -1,6 +1,6 @@
 # appauth reference: Login protection and sessions
 
-Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.3. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_login_gate()`, `aa_record_attempt()`, `aa_login_lock_remaining()`, `aa_global_throttled()`, `aa_clear_attempts()`, `aa_issue_token()`, `aa_find_session_user()`, `aa_revoke_token()`, `aa_revoke_sessions()`, `aa_active_autologins()`, `aa_user_session_valid()`
@@ -261,22 +261,17 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (requireNamespace("RSQLite", quietly = TRUE)) {
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
 
-     token <- aa_issue_token(conn, "ivan")
-     if (!is.null(token)) {
-       aa_cookie_ticket(
-         conn,
-         settings,
-         list(
-           action = "set",
-           name = "appauth_token",
-           value = token,
-           max_age = settings$session_days * 86400
-         )
-       )
+       # the token goes to the browser in a cookie, only its hash is stored
+       token <- aa_issue_token(conn, "boss")
+       token
+       aa_active_autologins(conn, "boss")
+       DBI::dbDisconnect(conn)
      }
-     ## End(Not run)
 ```
 
 ## aa_find_session_user
@@ -307,13 +302,18 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (requireNamespace("RSQLite", quietly = TRUE)) {
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+       token <- aa_issue_token(conn, "boss")
 
-     user <- aa_find_session_user(conn, input$auth_cookie)
-     if (!is.null(user)) {
-       # the user logs in without a password
+       # an unknown token gives NULL
+       aa_find_session_user(conn, "unknown-token")
+       # a valid token gives the user
+       aa_find_session_user(conn, token)
+       DBI::dbDisconnect(conn)
      }
-     ## End(Not run)
 ```
 
 ## aa_revoke_token
@@ -341,10 +341,17 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (requireNamespace("RSQLite", quietly = TRUE)) {
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+       token <- aa_issue_token(conn, "boss")
 
-     aa_revoke_token(conn, input$auth_cookie)
-     ## End(Not run)
+       # on sign-out the token is revoked and stops working
+       aa_revoke_token(conn, token)
+       aa_find_session_user(conn, token)
+       DBI::dbDisconnect(conn)
+     }
 ```
 
 ## aa_revoke_sessions
@@ -468,11 +475,17 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (requireNamespace("RSQLite", quietly = TRUE)) {
+       conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+       aa_init_db(conn)
+       aa_create_first_admin(conn, "boss", "boss-password")
+       token <- aa_issue_token(conn, "boss")
 
-     check <- aa_user_session_valid(conn, auth$user()$login, auth$user()$role,
-     auth$token())
-     if (!check$valid) auth$logout(reason = check$reason)
-     ## End(Not run)
+       aa_user_session_valid(conn, "boss", "admin", token)
+       # after a password change the open session is closed
+       aa_set_password(conn, "boss", "new-boss-password")
+       aa_user_session_valid(conn, "boss", "admin", token)
+       DBI::dbDisconnect(conn)
+     }
 ```
 

@@ -24,13 +24,14 @@ aa_home_dir <- function() {
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' # into the current project for Claude Code
-#' aa_install_skills()
+#' # into a temporary directory, as into the current project for Claude Code
+#' path <- file.path(tempdir(), ".claude", "skills")
+#' aa_install_skills(path)
 #'
-#' # for Codex and Posit Assistant, overwriting after a package update
-#' aa_install_skills(agent = "agents", overwrite = TRUE)
-#' }
+#' # overwriting after a package update
+#' aa_install_skills(path, overwrite = TRUE)
+#'
+#' unlink(path, recursive = TRUE)
 aa_install_skills <- function(
   path = NULL,
   agent = c("claude", "agents"),

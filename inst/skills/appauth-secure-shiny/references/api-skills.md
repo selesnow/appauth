@@ -1,6 +1,6 @@
 # appauth reference: AI agent skills
 
-Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.3. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_install_skills()`
@@ -50,13 +50,13 @@ Value:
 
 Examples:
 
-     ## Not run:
+     # into a temporary directory, as into the current project for Claude Code
+     path <- file.path(tempdir(), ".claude", "skills")
+     aa_install_skills(path)
 
-     # into the current project for Claude Code
-     aa_install_skills()
+     # overwriting after a package update
+     aa_install_skills(path, overwrite = TRUE)
 
-     # for Codex and Posit Assistant, overwriting after a package update
-     aa_install_skills(agent = "agents", overwrite = TRUE)
-     ## End(Not run)
+     unlink(path, recursive = TRUE)
 ```
 

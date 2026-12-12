@@ -24,22 +24,29 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' server <- function(input, output, session) {
-#'   # SQLite (default)
-#'   conn <- aa_session_connection("app.db", prepare = TRUE)
+#' if (interactive()) {
+#'   library(shiny)
 #'
-#'   # MySQL / MariaDB
-#'   conn <- aa_session_connection(
-#'     prepare = TRUE,
-#'     connect = function() DBI::dbConnect(
-#'       RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
-#'       user = "app", password = Sys.getenv("APP_DB_PASSWORD")
-#'     )
-#'   )
+#'   ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
 #'
-#'   auth <- aa_auth_server("auth", conn)
-#' }
+#'   server <- function(input, output, session) {
+#'     # SQLite (default): the connection is closed when the session ends
+#'     conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+#'
+#'     # MySQL / MariaDB, PostgreSQL: pass a function that connects
+#'     # conn <- aa_session_connection(
+#'     #   prepare = TRUE,
+#'     #   connect = function() DBI::dbConnect(
+#'     #     RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
+#'     #     user = "app", password = Sys.getenv("APP_DB_PASSWORD")
+#'     #   )
+#'     # )
+#'
+#'     auth <- aa_auth_server("auth", conn)
+#'     output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+#'   }
+#'
+#'   shinyApp(ui, server)
 #' }
 aa_session_connection <- function(
   db_path = NULL,
@@ -122,9 +129,21 @@ aa_session_connection <- function(
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' auth <- aa_auth_server("auth", conn)
-#' aa_session_guard(auth, conn)
+#' if (interactive()) {
+#'   library(shiny)
+#'
+#'   ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
+#'
+#'   server <- function(input, output, session) {
+#'     conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+#'     auth <- aa_auth_server("auth", conn)
+#'     # blocking, deletion or a role change end the open session
+#'     aa_session_guard(auth, conn)
+#'
+#'     output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+#'   }
+#'
+#'   shinyApp(ui, server)
 #' }
 aa_session_guard <- function(
   auth,
@@ -184,10 +203,23 @@ aa_session_guard <- function(
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' provider <- aa_permissions_from_matrix(conf$access_management)
-#' aa_register_module(auth, "Tasks", provider, function()
-#' mod_tasks_server("tasks"))
+#' if (interactive()) {
+#'   library(shiny)
+#'
+#'   provider <- aa_permissions_from_matrix(list(Tasks = "admin"))
+#'   ui <- fluidPage(aa_auth_ui("auth"), uiOutput("tasks"))
+#'
+#'   server <- function(input, output, session) {
+#'     conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+#'     auth <- aa_auth_server("auth", conn)
+#'
+#'     # administrators, and only they, get the module
+#'     aa_register_module(auth, "Tasks", provider, function() {
+#'       output$tasks <- renderUI(h4("Tasks module"))
+#'     })
+#'   }
+#'
+#'   shinyApp(ui, server)
 #' }
 aa_register_module <- function(auth, permission, provider, server) {
   if (!is.function(server)) {

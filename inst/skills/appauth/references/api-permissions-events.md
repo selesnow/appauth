@@ -1,6 +1,6 @@
 # appauth reference: Permissions and events
 
-Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.3. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_permissions_from_matrix()`, `aa_can()`, `aa_require()`, `aa_events()`, `aa_event_logger()`
@@ -148,13 +148,9 @@ Value:
 
 Examples:
 
-     ## Not run:
-
-     observeEvent(input$run_task, {
-       aa_require(auth, "Run", provider, on_event = log_event)
-       # ... the action ...
-     })
-     ## End(Not run)
+     provider <- aa_permissions_from_matrix(list(Run = "admin"))
+     auth <- list(user = function() list(login = "boss", role = "admin"))
+     aa_require(auth, "Run", provider)
 ```
 
 ## aa_events

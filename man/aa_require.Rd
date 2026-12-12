@@ -41,10 +41,7 @@ hook (the permission name goes into \code{value}), shows the user a notification
 and quietly aborts the handler through \code{\link[shiny:req]{shiny::req()}}.
 }
 \examples{
-\dontrun{
-observeEvent(input$run_task, {
-  aa_require(auth, "Run", provider, on_event = log_event)
-  # ... the action ...
-})
-}
+provider <- aa_permissions_from_matrix(list(Run = "admin"))
+auth <- list(user = function() list(login = "boss", role = "admin"))
+aa_require(auth, "Run", provider)
 }

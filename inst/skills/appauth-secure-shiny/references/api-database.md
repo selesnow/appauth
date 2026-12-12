@@ -1,6 +1,6 @@
 # appauth reference: Database
 
-Package version: 0.13.2. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
+Package version: 0.13.3. This file is generated automatically from the package help (`dev/skills/build_reference.R`) and must not be edited by hand.
 
 Functions in this section:
 `aa_init_db()`, `aa_prepare_db()`, `aa_schema_version()`, `aa_cleanup()`, `aa_session_connection()`
@@ -218,23 +218,29 @@ Value:
 
 Examples:
 
-     ## Not run:
+     if (interactive()) {
+       library(shiny)
 
-     server <- function(input, output, session) {
-       # SQLite (default)
-       conn <- aa_session_connection("app.db", prepare = TRUE)
+       ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
 
-       # MySQL / MariaDB
-       conn <- aa_session_connection(
-         prepare = TRUE,
-         connect = function() DBI::dbConnect(
-           RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
-           user = "app", password = Sys.getenv("APP_DB_PASSWORD")
-         )
-       )
+       server <- function(input, output, session) {
+         # SQLite (default): the connection is closed when the session ends
+         conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
 
-       auth <- aa_auth_server("auth", conn)
+         # MySQL / MariaDB, PostgreSQL: pass a function that connects
+         # conn <- aa_session_connection(
+         #   prepare = TRUE,
+         #   connect = function() DBI::dbConnect(
+         #     RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
+         #     user = "app", password = Sys.getenv("APP_DB_PASSWORD")
+         #   )
+         # )
+
+         auth <- aa_auth_server("auth", conn)
+         output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+       }
+
+       shinyApp(ui, server)
      }
-     ## End(Not run)
 ```
 
