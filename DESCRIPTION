@@ -10,9 +10,9 @@ Description: Provides login, user management and access control for 'shiny'
     or 'PostgreSQL'. Features include password login with hashed-only storage,
     cookie-based auto-login, brute-force protection, blocking and deleting users
     while keeping the last administrator, password recovery by email with
-     one-time links, two-factor authentication with time-based one-time
-     passwords (voluntary or mandatory for selected roles), sign-in with
-     'Google' ('OpenID' Connect) with optional disabling
+    one-time links, two-factor authentication with time-based one-time
+    passwords (voluntary or mandatory for selected roles), sign-in with
+    'Google' ('OpenID' Connect) with optional disabling
     of password login, opt-in self-registration with email confirmation and
     automatic account creation for verified 'Google' users, server-side
     permission checks, ready-made user interface modules with extension points,

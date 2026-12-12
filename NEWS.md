@@ -1,3 +1,9 @@
+# 2026-12-12 | CLAUDE CODE (Alsey)
+Prepared the update 0.10.0 -> 0.13.3 for CRAN: removed the stale tarball, rewrote
+`cran-comments.md` (update after the first release, reviewer note addressed),
+fixed indentation in `DESCRIPTION`. Re-ran `R CMD check --as-cran`: only the PDF
+manual fails (no LaTeX on the server). No code, API or schema changes.
+
 # 2026-12-12 | OPENCODE (Alsey)
 Made all manual page examples executable, as requested by the CRAN reviewer
 (the note pointed at `man/aa_find_session_user.Rd`). The examples of
