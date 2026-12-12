@@ -48,9 +48,22 @@ previous user disappear.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-provider <- aa_permissions_from_matrix(conf$access_management)
-aa_register_module(auth, "Tasks", provider, function()
-mod_tasks_server("tasks"))
-} # }
+if (interactive()) {
+  library(shiny)
+
+  provider <- aa_permissions_from_matrix(list(Tasks = "admin"))
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("tasks"))
+
+  server <- function(input, output, session) {
+    conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+    auth <- aa_auth_server("auth", conn)
+
+    # administrators, and only they, get the module
+    aa_register_module(auth, "Tasks", provider, function() {
+      output$tasks <- renderUI(h4("Tasks module"))
+    })
+  }
+
+  shinyApp(ui, server)
+}
 ```

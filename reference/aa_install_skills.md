@@ -47,11 +47,14 @@ An invisible vector of paths to the installed skills.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# into the current project for Claude Code
-aa_install_skills()
+# into a temporary directory, as into the current project for Claude Code
+path <- file.path(tempdir(), ".claude", "skills")
+aa_install_skills(path)
+#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpmMdw2u/.claude/skills
 
-# for Codex and Posit Assistant, overwriting after a package update
-aa_install_skills(agent = "agents", overwrite = TRUE)
-} # }
+# overwriting after a package update
+aa_install_skills(path, overwrite = TRUE)
+#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpmMdw2u/.claude/skills
+
+unlink(path, recursive = TRUE)
 ```

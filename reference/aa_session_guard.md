@@ -64,8 +64,20 @@ tokens
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-auth <- aa_auth_server("auth", conn)
-aa_session_guard(auth, conn)
-} # }
+if (interactive()) {
+  library(shiny)
+
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
+
+  server <- function(input, output, session) {
+    conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+    auth <- aa_auth_server("auth", conn)
+    # blocking, deletion or a role change end the open session
+    aa_session_guard(auth, conn)
+
+    output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+  }
+
+  shinyApp(ui, server)
+}
 ```

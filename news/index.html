@@ -12,7 +12,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,9 +40,21 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/selesnow/appauth/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.3" id="appauth-0133">appauth 0.13.3<a class="anchor" aria-label="anchor" href="#appauth-0133"></a></h2>
+<p>Documentation patch: every manual page example is now executable (CRAN reviewer request). No API or schema changes.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.2" id="appauth-0132">appauth 0.13.2<a class="anchor" aria-label="anchor" href="#appauth-0132"></a></h2>
+<p>Documentation-only patch: completes the <code>email_required</code> documentation in the vignettes and bundled AI skills. No API or schema changes.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.1" id="appauth-0131">appauth 0.13.1<a class="anchor" aria-label="anchor" href="#appauth-0131"></a></h2>
+<p>Patch release: opt-in <code>email_required</code> setting for newly created users.</p>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0" id="appauth-0130">appauth 0.13.0<a class="anchor" aria-label="anchor" href="#appauth-0130"></a></h2>
 <p>Feature release: 2FA can be mandatory for selected roles. No schema change; all new settings are opt-in and default to the 0.12.0 behaviour.</p>
@@ -83,7 +95,7 @@
 <li>Added a hex logo, configured the pkgdown site and enabled package checks in GitLab CI.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.10.0" id="appauth-0100">appauth 0.10.0<a class="anchor" aria-label="anchor" href="#appauth-0100"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.10.0" id="appauth-0100">appauth 0.10.0<a class="anchor" aria-label="anchor" href="#appauth-0100"></a></h2><p class="text-muted">CRAN release: 2026-12-12</p>
 <p>A release that prepares the package for CRAN: everything is now in English. The database schema and the function signatures (except the new arguments below) do not change.</p>
 <ul><li>
 <strong>Breaking change: the default language is English.</strong> <code><a href="../reference/aa_texts.html">aa_texts()</a></code> now defaults to <code>lang = "en"</code>, so login forms, the users tab and messages are in English unless you ask otherwise. To keep the Russian interface, pass it explicitly: <code>aa_settings(texts = aa_texts("ru"))</code>. The set of text keys is the same for both languages.</li>

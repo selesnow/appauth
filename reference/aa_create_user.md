@@ -54,7 +54,8 @@ aa_create_user(
   Address for password recovery or `NULL` (the address can be set later
   with
   [`aa_set_email()`](https://alexey-seleznev.pro/appauth/reference/aa_set_email.md)).
-  The format and uniqueness are checked.
+  The format and uniqueness are checked. It is required when
+  `settings$email_required` is `TRUE`.
 
 ## Value
 

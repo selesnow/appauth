@@ -48,6 +48,7 @@ aa_settings(
   google_redirect_uri = NULL,
   google_domains = NULL,
   password_login = TRUE,
+  email_required = FALSE,
   registration_enabled = FALSE,
   registration_verify_email = TRUE,
   registration_role = "viewer",
@@ -282,6 +283,15 @@ aa_settings(
   `google_enabled = TRUE`, otherwise there would be no way to sign in.
   Creating the first administrator on an empty database is still
   available.
+
+- email_required:
+
+  Require an email address when an administrator creates a user with
+  [`aa_create_user()`](https://alexey-seleznev.pro/appauth/reference/aa_create_user.md)
+  or the
+  [`aa_users_server()`](https://alexey-seleznev.pro/appauth/reference/aa_users_server.md)
+  module. Default `FALSE`. Existing users without an email are not
+  affected.
 
 - registration_enabled:
 

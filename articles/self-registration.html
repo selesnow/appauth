@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Self-registration</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/vignettes/self-registration.Rmd" class="external-link"><code>vignettes/self-registration.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/main/vignettes/self-registration.Rmd" class="external-link"><code>vignettes/self-registration.Rmd</code></a></small>
       <div class="d-none name"><code>self-registration.Rmd</code></div>
     </div>
 
@@ -125,7 +125,9 @@ cannot be <code>admin_role</code>, so a visitor can never grant
 themselves administrative rights. <code>registration_domains</code> is
 optional; when set, only addresses in those domains can register. The
 hourly limit counts all pending requests, including requests that were
-never confirmed.</p>
+never confirmed. <code>email_required</code> does not affect
+self-registration: a verified address is always stored there; it only
+controls addresses entered by an administrator when creating a user.</p>
 <p>With <code>registration_verify_email = TRUE</code> (the default),
 <code>send_reset</code> and <code>reset_base_url</code> are required.
 The app calls <code>send_reset(email, link, login)</code>; the link

@@ -20,7 +20,7 @@ holds the reason key) that can be shown to the user."><meta property="og:image" 
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@ holds the reason key) that can be shown to the user."><meta property="og:image" 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Create a user</h1>
-      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/R/users.R" class="external-link"><code>R/users.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/main/R/users.R" class="external-link"><code>R/users.R</code></a></small>
       <div class="d-none name"><code>aa_create_user.Rd</code></div>
     </div>
 
@@ -106,7 +106,8 @@ the password was set by an administrator).</p></dd>
 
 <dt id="arg-email">email<a class="anchor" aria-label="anchor" href="#arg-email"></a></dt>
 <dd><p>Address for password recovery or <code>NULL</code> (the address can be set
-later with <code><a href="aa_set_email.html">aa_set_email()</a></code>). The format and uniqueness are checked.</p></dd>
+later with <code><a href="aa_set_email.html">aa_set_email()</a></code>). The format and uniqueness are checked. It is
+required when <code>settings$email_required</code> is <code>TRUE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

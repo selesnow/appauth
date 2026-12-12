@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Extension points</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/vignettes/extension-points.Rmd" class="external-link"><code>vignettes/extension-points.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/main/vignettes/extension-points.Rmd" class="external-link"><code>vignettes/extension-points.Rmd</code></a></small>
       <div class="d-none name"><code>extension-points.Rmd</code></div>
     </div>
 
@@ -652,9 +652,11 @@ form, and reports the events <code>password_reset_requested</code>,
 <strong>User addresses</strong> are set by the administrator in the
 user card (the “Email for password recovery” block) or when adding a
 user; programmatically this is <code><a href="../reference/aa_set_email.html">aa_set_email()</a></code> and the
-<code>email</code> argument of <code><a href="../reference/aa_create_user.html">aa_create_user()</a></code>. Without an
-address no email is sent, and the user is left with a password reset by
-the administrator.</li>
+<code>email</code> argument of <code><a href="../reference/aa_create_user.html">aa_create_user()</a></code>. With
+<code>email_required = TRUE</code> the address is mandatory when a new
+user is created; existing users without an address are untouched.
+Without an address no email is sent, and the user is left with a
+password reset by the administrator.</li>
 <li>
 <strong>The response to the user is always the same</strong>:
 whether the user was found, whether they have an address, and whether
@@ -791,11 +793,16 @@ presence in the database act as the restriction).</p>
 <span>  google_client_secret <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"GOOGLE_OAUTH_CLIENT_SECRET"</span><span class="op">)</span>,   <span class="co"># keep the secret outside the repository</span></span>
 <span>  google_redirect_uri  <span class="op">=</span> <span class="st">"https://apps.example.com/"</span>,</span>
 <span>  google_domains       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"example.com"</span>, <span class="st">"example.net"</span><span class="op">)</span>,            <span class="co"># allowed organization domains</span></span>
-<span>  password_login       <span class="op">=</span> <span class="cn">TRUE</span>                                        <span class="co"># FALSE: Google only (requires google_enabled)</span></span>
+<span>  password_login       <span class="op">=</span> <span class="cn">TRUE</span>,                                       <span class="co"># FALSE: Google only (requires google_enabled)</span></span>
+<span>  email_required       <span class="op">=</span> <span class="cn">TRUE</span>                                        <span class="co"># require email when an administrator creates a user</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>After that the application changes nothing: <code><a href="../reference/aa_auth_ui.html">aa_auth_ui()</a></code>
 and <code><a href="../reference/aa_auth_server.html">aa_auth_server()</a></code> show the button and handle the return
-from Google themselves.</p>
+from Google themselves. With <code>email_required = TRUE</code>, the
+administrator must enter an address when creating a user through
+<code><a href="../reference/aa_users_server.html">aa_users_server()</a></code> or <code><a href="../reference/aa_create_user.html">aa_create_user()</a></code>; users
+migrated from an older application keep their empty addresses and
+continue to sign in by password.</p>
 <p>If the user has <code>must_change</code> set, the Google sign-in does
 not create a session: the application shows the password change form and
 asks only for a new password. The old password is not requested because
@@ -855,7 +862,7 @@ package identifies the database by the connection class.</p>
 (English is the default); any string can be replaced.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/aa_text_keys.html">aa_text_keys</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 164</span></span>
+<span><span class="co">#&gt; [1] 165</span></span>
 <span><span class="va">texts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aa_texts.html">aa_texts</a></span><span class="op">(</span>login_button <span class="op">=</span> <span class="st">"Log in"</span>, login_title <span class="op">=</span> <span class="st">"Team sign-in"</span><span class="op">)</span></span>
 <span><span class="va">texts</span><span class="op">$</span><span class="va">login_button</span></span>
 <span><span class="co">#&gt; [1] "Log in"</span></span>
@@ -1051,17 +1058,23 @@ from the request</td>
 <td>the default administrator password is temporary</td>
 </tr>
 <tr class="odd">
+<td><code>email_required</code></td>
+<td><code>FALSE</code></td>
+<td>require email when an administrator creates a new user; existing
+users are untouched</td>
+</tr>
+<tr class="even">
 <td><code>reset_enabled</code></td>
 <td><code>FALSE</code></td>
 <td>password recovery by email (requires <code>send_reset</code> and
 <code>reset_base_url</code>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>reset_ttl_minutes</code></td>
 <td>60</td>
 <td>lifetime of the link from the email</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>
 <code>reset_max_per_hour</code>,
 <code>reset_max_per_minute</code>
@@ -1069,27 +1082,27 @@ from the request</td>
 <td>3, 10</td>
 <td>email limit per user per hour and overall per minute</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>totp_enabled</code></td>
 <td><code>FALSE</code></td>
 <td>two-factor authentication (TOTP); requires
 <code>totp_key</code>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>totp_required_roles</code></td>
 <td><code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code></td>
 <td>roles that must complete TOTP setup before entering the application;
 requires <code>totp_enabled = TRUE</code>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>totp_key</code></td>
 <td><code>NULL</code></td>
 <td>TOTP secret encryption key (a string of at least 16 characters),
 keep outside the database</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>
 <code>totp_issuer</code>, <code>totp_window</code>
 </td>

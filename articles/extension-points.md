@@ -375,8 +375,10 @@ events `password_reset_requested`, `password_reset_done`, and
   [`aa_set_email()`](https://alexey-seleznev.pro/appauth/reference/aa_set_email.md)
   and the `email` argument of
   [`aa_create_user()`](https://alexey-seleznev.pro/appauth/reference/aa_create_user.md).
-  Without an address no email is sent, and the user is left with a
-  password reset by the administrator.
+  With `email_required = TRUE` the address is mandatory when a new user
+  is created; existing users without an address are untouched. Without
+  an address no email is sent, and the user is left with a password
+  reset by the administrator.
 - **The response to the user is always the same**: whether the user was
   found, whether they have an address, and whether the limit was
   exceeded is visible only in the `password_reset_requested` event
@@ -508,7 +510,8 @@ settings <- aa_settings(
   google_client_secret = Sys.getenv("GOOGLE_OAUTH_CLIENT_SECRET"),   # keep the secret outside the repository
   google_redirect_uri  = "https://apps.example.com/",
   google_domains       = c("example.com", "example.net"),            # allowed organization domains
-  password_login       = TRUE                                        # FALSE: Google only (requires google_enabled)
+  password_login       = TRUE,                                       # FALSE: Google only (requires google_enabled)
+  email_required       = TRUE                                        # require email when an administrator creates a user
 )
 ```
 
@@ -516,7 +519,14 @@ After that the application changes nothing:
 [`aa_auth_ui()`](https://alexey-seleznev.pro/appauth/reference/aa_auth_ui.md)
 and
 [`aa_auth_server()`](https://alexey-seleznev.pro/appauth/reference/aa_auth_server.md)
-show the button and handle the return from Google themselves.
+show the button and handle the return from Google themselves. With
+`email_required = TRUE`, the administrator must enter an address when
+creating a user through
+[`aa_users_server()`](https://alexey-seleznev.pro/appauth/reference/aa_users_server.md)
+or
+[`aa_create_user()`](https://alexey-seleznev.pro/appauth/reference/aa_create_user.md);
+users migrated from an older application keep their empty addresses and
+continue to sign in by password.
 
 If the user has `must_change` set, the Google sign-in does not create a
 session: the application shows the password change form and asks only
@@ -584,7 +594,7 @@ All interface texts and messages are available in English and Russian
 ``` r
 
 length(aa_text_keys())
-#> [1] 164
+#> [1] 165
 texts <- aa_texts(login_button = "Log in", login_title = "Team sign-in")
 texts$login_button
 #> [1] "Log in"
@@ -658,6 +668,7 @@ with the image from the `www` folder.
 | `attempts_retention_hours`, `token_retention_days` | 24, 30 | how long to keep attempts and expired tokens |
 | `roles`, `admin_role` | `admin`, `user`, `viewer` / `admin` | roles |
 | `must_change_default` | `TRUE` | the default administrator password is temporary |
+| `email_required` | `FALSE` | require email when an administrator creates a new user; existing users are untouched |
 | `reset_enabled` | `FALSE` | password recovery by email (requires `send_reset` and `reset_base_url`) |
 | `reset_ttl_minutes` | 60 | lifetime of the link from the email |
 | `reset_max_per_hour`, `reset_max_per_minute` | 3, 10 | email limit per user per hour and overall per minute |

@@ -59,21 +59,28 @@ a function without arguments that returns a DBI connection.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-server <- function(input, output, session) {
-  # SQLite (default)
-  conn <- aa_session_connection("app.db", prepare = TRUE)
+if (interactive()) {
+  library(shiny)
 
-  # MySQL / MariaDB
-  conn <- aa_session_connection(
-    prepare = TRUE,
-    connect = function() DBI::dbConnect(
-      RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
-      user = "app", password = Sys.getenv("APP_DB_PASSWORD")
-    )
-  )
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("app"))
 
-  auth <- aa_auth_server("auth", conn)
+  server <- function(input, output, session) {
+    # SQLite (default): the connection is closed when the session ends
+    conn <- aa_session_connection("appauth-demo.db", prepare = TRUE)
+
+    # MySQL / MariaDB, PostgreSQL: pass a function that connects
+    # conn <- aa_session_connection(
+    #   prepare = TRUE,
+    #   connect = function() DBI::dbConnect(
+    #     RMariaDB::MariaDB(), host = "db.example.com", dbname = "app",
+    #     user = "app", password = Sys.getenv("APP_DB_PASSWORD")
+    #   )
+    # )
+
+    auth <- aa_auth_server("auth", conn)
+    output$app <- renderUI(if (auth$logged_in()) h4("Signed in"))
+  }
+
+  shinyApp(ui, server)
 }
-} # }
 ```

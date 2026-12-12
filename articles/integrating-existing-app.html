@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Integrating into an existing app</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/vignettes/integrating-existing-app.Rmd" class="external-link"><code>vignettes/integrating-existing-app.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/main/vignettes/integrating-existing-app.Rmd" class="external-link"><code>vignettes/integrating-existing-app.Rmd</code></a></small>
       <div class="d-none name"><code>integrating-existing-app.Rmd</code></div>
     </div>
 
@@ -460,10 +460,13 @@ section below.</li>
 authentication usually lacks it, while with <code>appauth</code> it is
 added by settings. The administrator enters addresses in the user card;
 for existing users the <code>email</code> column is empty after the
-migration. The sending function recipe, settings and limitations are
-described in the <code>extension-points</code> vignette (section
-“Password reset by email”), and behind nginx check
-<code>reset_base_url</code> (the <code>deployment</code> vignette).</p>
+migration. If you enable <code>email_required = TRUE</code>, it applies
+only to newly created users: migrated users keep their empty addresses
+and continue to sign in by password. The sending function recipe,
+settings and limitations are described in the
+<code>extension-points</code> vignette (section “Password reset by
+email”), and behind nginx check <code>reset_base_url</code> (the
+<code>deployment</code> vignette).</p>
 </div>
 <div class="section level3">
 <h3 id="step-5-optional--two-factor-authentication">Step 5 (optional). Two-factor authentication<a class="anchor" aria-label="anchor" href="#step-5-optional--two-factor-authentication"></a>

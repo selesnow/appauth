@@ -153,8 +153,8 @@ aa_create_user(conn, "ivan", "ivan-password", "user")
 
 aa_list_users(conn)                                # password hashes are not returned
 #>   login  role blocked          created_at last_login_at
-#> 1  boss admin       0 2026-11-24 20:42:20          <NA>
-#> 2  ivan  user       0 2026-11-24 20:42:20          <NA>
+#> 1  boss admin       0 2026-12-12 16:19:59          <NA>
+#> 2  ivan  user       0 2026-12-12 16:19:59          <NA>
 
 aa_authenticate(conn, "ivan", "ivan-password")     # user data
 #>   login role blocked must_change
@@ -218,6 +218,7 @@ DBI::dbDisconnect(conn)
 | Permanent administrator password | `aa_settings(must_change_default = FALSE)` |
 | Two-factor authentication (TOTP) | `aa_settings(totp_enabled = TRUE, totp_key = ..., totp_required_roles = "admin")` and [`aa_totp_server()`](https://alexey-seleznev.pro/appauth/reference/aa_totp_server.md) in the user’s account page, recipe in the `extension-points` vignette |
 | Password reset by email | `aa_settings(reset_enabled = TRUE, send_reset = ..., reset_base_url = ...)`, recipe in the `extension-points` vignette |
+| Required email for new users | `aa_settings(email_required = TRUE)`; affects only users created by an administrator, existing users are untouched |
 | Your own permissions (not a matrix) | a `function(user)` instead of [`aa_permissions_from_matrix()`](https://alexey-seleznev.pro/appauth/reference/aa_permissions_from_matrix.md) |
 | Your own block in the user card | `extra_card_ui` and `extra_card_server` in [`aa_users_server()`](https://alexey-seleznev.pro/appauth/reference/aa_users_server.md) |
 | Where to write events | the `on_event` function in all modules; ready-made handler: [`aa_event_logger()`](https://alexey-seleznev.pro/appauth/reference/aa_event_logger.md) |

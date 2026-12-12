@@ -67,11 +67,28 @@ guessing a password. Events: `totp_enabled`, `totp_disabled`,
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-auth <- aa_auth_server("auth", conn, settings)
-shiny::observe({
-  if (auth$logged_in()) aa_totp_server("totp", conn, auth, settings, on_event
-  = log_event)
-})
-} # }
+if (interactive()) {
+  library(shiny)
+
+  conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  aa_init_db(conn)
+  aa_create_first_admin(conn, "boss", "boss-password")
+  settings <- aa_settings(
+    totp_enabled = TRUE,
+    totp_key = "a-long-random-key-for-the-example"
+  )
+
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+
+  server <- function(input, output, session) {
+    auth <- aa_auth_server("auth", conn, settings)
+    aa_totp_server("totp", conn, auth, settings)
+
+    output$panel <- renderUI({
+      if (auth$logged_in()) aa_totp_ui("totp")
+    })
+  }
+
+  shinyApp(ui, server)
+}
 ```

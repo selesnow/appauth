@@ -81,11 +81,24 @@ The app can add its own block to the user card.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-auth <- aa_auth_server("auth", conn)
-shiny::observe({
-  if (auth$logged_in()) aa_users_server("users", conn, auth, on_event =
-  log_event)
-})
-} # }
+if (interactive()) {
+  library(shiny)
+
+  conn <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  aa_init_db(conn)
+  aa_create_first_admin(conn, "boss", "boss-password")
+
+  ui <- fluidPage(aa_auth_ui("auth"), uiOutput("panel"))
+
+  server <- function(input, output, session) {
+    auth <- aa_auth_server("auth", conn)
+    aa_users_server("users", conn, auth)
+
+    output$panel <- renderUI({
+      if (auth$logged_in()) aa_users_ui("users")
+    })
+  }
+
+  shinyApp(ui, server)
+}
 ```

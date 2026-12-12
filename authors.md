@@ -10,16 +10,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/selesnow/appauth/blob/v0.13.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/selesnow/appauth/blob/main/DESCRIPTION)
 
 Seleznev A (2026). *appauth: Secure Authentication and User Management
-for 'shiny' Applications*. R package version 0.13.0,
+for 'shiny' Applications*. R package version 0.13.3,
 <https://alexey-seleznev.pro/appauth/>.
 
     @Manual{,
       title = {appauth: Secure Authentication and User Management for 'shiny' Applications},
       author = {Alexey Seleznev},
       year = {2026},
-      note = {R package version 0.13.0},
+      note = {R package version 0.13.3},
       url = {https://alexey-seleznev.pro/appauth/},
     }

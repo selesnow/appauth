@@ -1,5 +1,19 @@
 # Changelog
 
+## appauth 0.13.3
+
+Documentation patch: every manual page example is now executable (CRAN
+reviewer request). No API or schema changes.
+
+## appauth 0.13.2
+
+Documentation-only patch: completes the `email_required` documentation
+in the vignettes and bundled AI skills. No API or schema changes.
+
+## appauth 0.13.1
+
+Patch release: opt-in `email_required` setting for newly created users.
+
 ## appauth 0.13.0
 
 Feature release: 2FA can be mandatory for selected roles. No schema
@@ -88,6 +102,8 @@ The database schema is unchanged.
   checks in GitLab CI.
 
 ## appauth 0.10.0
+
+CRAN release: 2026-12-12
 
 A release that prepares the package for CRAN: everything is now in
 English. The database schema and the function signatures (except the new

@@ -49,7 +49,10 @@ settings$registration_role
 so a visitor can never grant themselves administrative rights.
 `registration_domains` is optional; when set, only addresses in those
 domains can register. The hourly limit counts all pending requests,
-including requests that were never confirmed.
+including requests that were never confirmed. `email_required` does not
+affect self-registration: a verified address is always stored there; it
+only controls addresses entered by an administrator when creating a
+user.
 
 With `registration_verify_email = TRUE` (the default), `send_reset` and
 `reset_base_url` are required. The app calls

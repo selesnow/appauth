@@ -58,10 +58,7 @@ Invisibly `TRUE`. If the permission is missing, aborts the handler.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-observeEvent(input$run_task, {
-  aa_require(auth, "Run", provider, on_event = log_event)
-  # ... the action ...
-})
-} # }
+provider <- aa_permissions_from_matrix(list(Run = "admin"))
+auth <- list(user = function() list(login = "boss", role = "admin"))
+aa_require(auth, "Run", provider)
 ```

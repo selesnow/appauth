@@ -18,7 +18,7 @@ and modules of the package; the package does not use global variables."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">appauth</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@ and modules of the package; the package does not use global variables."><meta pr
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Authorization settings</h1>
-      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/v0.13.0/R/settings.R" class="external-link"><code>R/settings.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/selesnow/appauth/blob/main/R/settings.R" class="external-link"><code>R/settings.R</code></a></small>
       <div class="d-none name"><code>aa_settings.Rd</code></div>
     </div>
 
@@ -98,6 +98,7 @@ and modules of the package; the package does not use global variables.</p>
 <span>  google_redirect_uri <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  google_domains <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  password_login <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  email_required <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  registration_enabled <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  registration_verify_email <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  registration_role <span class="op">=</span> <span class="st">"viewer"</span>,</span>
@@ -332,6 +333,12 @@ decides.</p></dd>
 rejects such attempts on the server; possible only together with
 <code>google_enabled = TRUE</code>, otherwise there would be no way to sign in.
 Creating the first administrator on an empty database is still available.</p></dd>
+
+
+<dt id="arg-email-required">email_required<a class="anchor" aria-label="anchor" href="#arg-email-required"></a></dt>
+<dd><p>Require an email address when an administrator creates
+a user with <code><a href="aa_create_user.html">aa_create_user()</a></code> or the <code><a href="aa_users_server.html">aa_users_server()</a></code> module. Default
+<code>FALSE</code>. Existing users without an email are not affected.</p></dd>
 
 
 <dt id="arg-registration-enabled">registration_enabled<a class="anchor" aria-label="anchor" href="#arg-registration-enabled"></a></dt>

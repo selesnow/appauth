@@ -1,13 +1,20 @@
 # Validate a new user's data
 
-Checks the login, password, role and login uniqueness without creating
-anything. Suitable for showing an error in a form before the user is
-created.
+Checks the login, password, role, email and login uniqueness without
+creating anything. Suitable for showing an error in a form before the
+user is created.
 
 ## Usage
 
 ``` r
-aa_validate_new_user(conn, login, password, role, settings = aa_settings())
+aa_validate_new_user(
+  conn,
+  login,
+  password,
+  role,
+  settings = aa_settings(),
+  email = NULL
+)
 ```
 
 ## Arguments
@@ -33,6 +40,14 @@ aa_validate_new_user(conn, login, password, role, settings = aa_settings())
 
   Settings, the result of
   [`aa_settings()`](https://alexey-seleznev.pro/appauth/reference/aa_settings.md).
+
+- email:
+
+  Address for password recovery or `NULL` (the address can be set later
+  with
+  [`aa_set_email()`](https://alexey-seleznev.pro/appauth/reference/aa_set_email.md)).
+  The format and uniqueness are checked. It is required when
+  `settings$email_required` is `TRUE`.
 
 ## Value
 

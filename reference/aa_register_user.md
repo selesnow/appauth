@@ -43,8 +43,8 @@ aa_register_user(conn, login, password, email, settings = aa_settings())
 
 A list (invisibly): `sent`, `reason` and `login`. Reasons: `created`,
 `sent`, `disabled`, `user_exists`, `email_exists`, `email_invalid`,
-`registration_domain`, `registration_throttled`, `send_failed` or a
-login or password validation reason.
+`email_required`, `registration_domain`, `registration_throttled`,
+`send_failed` or a login or password validation reason.
 
 ## Details
 
