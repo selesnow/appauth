@@ -50,11 +50,11 @@ An invisible vector of paths to the installed skills.
 # into a temporary directory, as into the current project for Claude Code
 path <- file.path(tempdir(), ".claude", "skills")
 aa_install_skills(path)
-#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpmMdw2u/.claude/skills
+#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpikOefV/.claude/skills
 
 # overwriting after a package update
 aa_install_skills(path, overwrite = TRUE)
-#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpmMdw2u/.claude/skills
+#> Skills installed: appauth, appauth-secure-shiny -> /tmp/RtmpikOefV/.claude/skills
 
 unlink(path, recursive = TRUE)
 ```

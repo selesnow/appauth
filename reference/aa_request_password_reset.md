@@ -65,5 +65,5 @@ if (requireNamespace("RSQLite", quietly = TRUE)) {
   DBI::dbDisconnect(conn)
 }
 #> Link for boss:
-#>     https://apps.example.com/my_app/?reset=4c3e47db68f67c0ca783db8a8f7a0ccf970627ebc25058d31b3e44ff3e473392
+#>     https://apps.example.com/my_app/?reset=ae75471755f30f15f5f914d274bfdcf70d50f86ef3180d01ea6f53037c017454
 ```

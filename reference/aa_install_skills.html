@@ -107,11 +107,11 @@ after a package update).</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># into a temporary directory, as into the current project for Claude Code</span></span></span>
 <span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">".claude"</span>, <span class="st">"skills"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">aa_install_skills</span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Skills installed: appauth, appauth-secure-shiny -&gt; /tmp/RtmpmMdw2u/.claude/skills</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Skills installed: appauth, appauth-secure-shiny -&gt; /tmp/RtmpikOefV/.claude/skills</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># overwriting after a package update</span></span></span>
 <span class="r-in"><span><span class="fu">aa_install_skills</span><span class="op">(</span><span class="va">path</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Skills installed: appauth, appauth-secure-shiny -&gt; /tmp/RtmpmMdw2u/.claude/skills</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Skills installed: appauth, appauth-secure-shiny -&gt; /tmp/RtmpikOefV/.claude/skills</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">path</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 </code></pre></div>
