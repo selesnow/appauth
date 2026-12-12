@@ -23,14 +23,18 @@ All new settings are off by default.
 ## Test environments
 
 * Local: Windows Server 2022, R 4.6.1
+* win-builder: R-devel (2026-12-10 r91053 ucrt)
 
 ## R CMD check results
 
-`R CMD check --as-cran` passes on everything except the PDF manual, which
-cannot be built on this server (no LaTeX installed); the HTML manual, examples,
-tests and vignettes pass. The "CRAN incoming feasibility" and "relative paths in
-package URLs" checks need network access, which is not available here, so they
-were not run locally.
+win-builder (R-devel): 0 errors | 0 warnings | 1 note
+
+* NOTE: "Days since last update: 0" - the first version (0.10.0) was published
+  on CRAN today, and this update fixes the issue from the reviewer's remark and
+  adds features developed while the first submission was in the queue.
+
+Local `R CMD check --as-cran`: everything passes except the PDF manual, which
+cannot be built on this server (no LaTeX installed).
 
 ## Notes for the reviewer
 
